@@ -9,11 +9,22 @@ import ma.est.hotelservices.modele.Notification;
 public class NotificationService {
     private final List<Notification> notifications = new ArrayList<>();
 
+    /**
+     * Enregistre et affiche une notification simulée.
+     *
+     * @param destinataire identifiant du destinataire
+     * @param message contenu du message à simuler
+     */
     public void simuler(String destinataire, String message) {
         notifications.add(new Notification(destinataire, message));
         System.out.println("Notification pour " + destinataire + " : " + message);
     }
 
+    /**
+     * Retourne la liste non modifiable des notifications enregistrées.
+     *
+     * @return liste des notifications
+     */
     public List<Notification> getNotifications() {
         return Collections.unmodifiableList(notifications);
     }

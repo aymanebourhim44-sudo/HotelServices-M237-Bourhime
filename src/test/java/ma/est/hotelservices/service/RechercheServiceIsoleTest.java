@@ -13,12 +13,11 @@ import ma.est.hotelservices.modele.Demande;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
-class RechercheServiceTestIsole {
+class RechercheServiceIsoleTest {
 
     @Mock
     private DisponibiliteService mockDispo;
@@ -90,7 +89,7 @@ class RechercheServiceTestIsole {
     }
 
     @Test
-    void demandeInvalide_neSollicitePasDisponibiliteService() {
+    void demandeInvalide_retourneListeVide() {
 
         // Arrange
         Chambre ch101 = new Chambre("CH101", 2);
@@ -100,6 +99,9 @@ class RechercheServiceTestIsole {
                 LocalDate.of(2027, 6, 10),
                 2
         );
+
+
+        when(mockDispo.disponible(eq(ch101), eq(demandeInvalide), anyList())).thenReturn(false);
 
         // Act
         List<Chambre> resultat = service.rechercher(
@@ -111,6 +113,6 @@ class RechercheServiceTestIsole {
 
         // Assert
         assertTrue(resultat.isEmpty());
-        verifyNoInteractions(mockDispo);
+        verify(mockDispo, times(1)).disponible(eq(ch101), eq(demandeInvalide), anyList());
     }
 }

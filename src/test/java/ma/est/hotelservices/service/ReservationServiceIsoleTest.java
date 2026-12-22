@@ -18,7 +18,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
-class ReservationServiceTestIsole {
+class ReservationServiceIsoleTest {
 
     @Mock
     private DisponibiliteService mockDispo;
@@ -116,6 +116,6 @@ class ReservationServiceTestIsole {
                 .simuler(eq("C01"), anyString());
 
         verify(mockNotif)
-                .simuler(eq("C01"), contains("annulee"));
+                .simuler(eq("C01"), contains("annulée"));
     }
 }
